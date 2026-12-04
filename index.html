@@ -183,11 +183,37 @@
         </g>
       </svg>
 
-      <button class="replay" id="replay" type="button" aria-label="Replay flower drawing">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M20 11a8.1 8.1 0 1 1-2.4-5.8L20 7.7V3h-4.7l2.1 2.1A10 10 0 1 0 22 12h-2z" />
-        </svg>
-      </button>
+      <div class="garden-controls" role="group" aria-label="Flower controls">
+        <button
+          class="control-button"
+          id="themeToggle"
+          type="button"
+          aria-label="Switch to berry color theme"
+          title="Switch to berry color theme"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3a9 9 0 1 0 0 18h1.15a2.1 2.1 0 0 0 1.45-3.62 1.2 1.2 0 0 1 .86-2.05H17a4 4 0 0 0 4-4c0-4.6-4-8.33-9-8.33Zm-5.2 9.1a1.35 1.35 0 1 1 0-2.7 1.35 1.35 0 0 1 0 2.7Zm3-4a1.35 1.35 0 1 1 0-2.7 1.35 1.35 0 0 1 0 2.7Zm4.4 0a1.35 1.35 0 1 1 0-2.7 1.35 1.35 0 0 1 0 2.7Zm3.1 4a1.35 1.35 0 1 1 0-2.7 1.35 1.35 0 0 1 0 2.7Z" />
+          </svg>
+        </button>
+        <button
+          class="control-button"
+          id="petalToggle"
+          type="button"
+          aria-label="Close flower petals"
+          aria-expanded="true"
+          aria-controls="bloom"
+          title="Close flower petals"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 11.1c-1.6-2.1-1.8-4.7-.2-7.1 2.5 1.5 3.4 3.8 2.5 6.4 2.7-1.2 5.2-.5 6.8 1.8-2.1 2-4.6 2.2-6.8.5 1.1 2.8.3 5.2-2.1 6.8-1.9-2.2-2-4.7-.3-6.9-2.7 1.1-5.1.3-6.7-2.1 2.2-1.9 4.7-2 6.8-.2Z" />
+          </svg>
+        </button>
+        <button class="control-button" id="replay" type="button" aria-label="Replay flower drawing" title="Replay flower drawing">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 11a8.1 8.1 0 1 1-2.4-5.8L20 7.7V3h-4.7l2.1 2.1A10 10 0 1 0 22 12h-2z" />
+          </svg>
+        </button>
+      </div>
     </main>
     <script src="script.js"></script>
   </body>

@@ -1,6 +1,16 @@
 const garden = document.querySelector("#garden");
 const replayButton = document.querySelector("#replay");
+const themeToggle = document.querySelector("#themeToggle");
+const petalToggle = document.querySelector("#petalToggle");
 const pollen = document.querySelector("#pollen");
+const petals = document.querySelectorAll(".petals .petal");
+let openingTimer;
+
+petals.forEach((petal, index) => {
+  const layer = Math.floor(index / 10);
+  const position = index % 10;
+  petal.style.setProperty("--fold-delay", `${layer * 35 + position * 18}ms`);
+});
 
 for (let index = 0; index < 18; index += 1) {
   const particle = document.createElement("span");
@@ -12,9 +22,45 @@ for (let index = 0; index < 18; index += 1) {
 }
 
 replayButton.addEventListener("click", () => {
+  window.clearTimeout(openingTimer);
+  garden.classList.remove("is-closed", "opening");
+  petalToggle.setAttribute("aria-expanded", "true");
+  petalToggle.setAttribute("aria-label", "Close flower petals");
+  petalToggle.title = "Close flower petals";
   garden.classList.add("replaying");
   void garden.offsetWidth;
   requestAnimationFrame(() => garden.classList.remove("replaying"));
+});
+
+themeToggle.addEventListener("click", () => {
+  const nextTheme = garden.dataset.theme === "berry" ? "rose" : "berry";
+  garden.dataset.theme = nextTheme;
+  const nextLabel = nextTheme === "berry"
+    ? "Switch to pink color theme"
+    : "Switch to berry color theme";
+  themeToggle.setAttribute("aria-label", nextLabel);
+  themeToggle.title = nextLabel;
+});
+
+petalToggle.addEventListener("click", () => {
+  window.clearTimeout(openingTimer);
+  const shouldClose = !garden.classList.contains("is-closed");
+  garden.classList.remove("opening");
+
+  if (shouldClose) {
+    garden.classList.add("is-closed");
+  } else {
+    garden.classList.remove("is-closed");
+    garden.classList.add("opening");
+    openingTimer = window.setTimeout(() => {
+      garden.classList.remove("opening");
+    }, 1400);
+  }
+
+  petalToggle.setAttribute("aria-expanded", String(!shouldClose));
+  const nextLabel = shouldClose ? "Open flower petals" : "Close flower petals";
+  petalToggle.setAttribute("aria-label", nextLabel);
+  petalToggle.title = nextLabel;
 });
 
 garden.addEventListener("pointermove", (event) => {

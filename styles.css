@@ -38,6 +38,30 @@ body {
     linear-gradient(145deg, #fffaf8 0%, #fff4f5 48%, #f8dbe2 100%);
 }
 
+.garden[data-theme="berry"] {
+  background:
+    radial-gradient(ellipse at 50% 46%, rgba(255, 255, 255, 0.98) 0 8%, rgba(255,255,255,.55) 23%, transparent 48%),
+    radial-gradient(ellipse at 18% 82%, rgba(198, 104, 119, 0.17), transparent 34%),
+    radial-gradient(ellipse at 88% 18%, rgba(228, 163, 128, 0.17), transparent 30%),
+    linear-gradient(145deg, #fff9f5 0%, #fff0ee 48%, #f4d0d1 100%);
+}
+
+.garden[data-theme="berry"] #petalGradient stop:nth-child(1) { stop-color: #ffe0d8; }
+.garden[data-theme="berry"] #petalGradient stop:nth-child(2) { stop-color: #f3a09a; }
+.garden[data-theme="berry"] #petalGradient stop:nth-child(3) { stop-color: #d84c62; }
+.garden[data-theme="berry"] #redPetalGradient stop:nth-child(1) { stop-color: #ffb9aa; }
+.garden[data-theme="berry"] #redPetalGradient stop:nth-child(2) { stop-color: #e65d64; }
+.garden[data-theme="berry"] #redPetalGradient stop:nth-child(3) { stop-color: #a7193e; }
+.garden[data-theme="berry"] #outerPetalGradient stop:nth-child(1) { stop-color: #ffe7dd; }
+.garden[data-theme="berry"] #outerPetalGradient stop:nth-child(2) { stop-color: #ecaaa0; }
+.garden[data-theme="berry"] #outerPetalGradient stop:nth-child(3) { stop-color: #c65a68; }
+.garden[data-theme="berry"] #leafGradient stop:nth-child(1) { stop-color: #355e42; }
+.garden[data-theme="berry"] #leafGradient stop:nth-child(2) { stop-color: #75946a; }
+.garden[data-theme="berry"] #leafGradient stop:nth-child(3) { stop-color: #b6bd83; }
+.garden[data-theme="berry"] #stemGradient stop:nth-child(1) { stop-color: #36573d; }
+.garden[data-theme="berry"] #stemGradient stop:nth-child(2) { stop-color: #72916a; }
+.garden[data-theme="berry"] #stemGradient stop:nth-child(3) { stop-color: #a6b981; }
+
 .garden::before {
   content: "";
   position: absolute;
@@ -160,6 +184,11 @@ body {
   animation: openPetal 1s cubic-bezier(.16,.78,.25,1) forwards;
 }
 
+.flower-drawing:hover .petal {
+  filter: brightness(1.045);
+  transition: filter 220ms ease;
+}
+
 .petals-back .petal {
   fill: url("#outerPetalGradient");
   stroke: rgba(172, 69, 91, 0.36);
@@ -241,10 +270,16 @@ body {
   animation: openCenter 0.8s 6.28s cubic-bezier(.16,.78,.25,1) forwards;
 }
 
-.replay {
+.garden-controls {
   position: absolute;
   right: clamp(18px, 3vw, 44px);
   bottom: clamp(18px, 3vw, 44px);
+  z-index: 3;
+  display: flex;
+  gap: 10px;
+}
+
+.control-button {
   width: 46px;
   height: 46px;
   display: grid;
@@ -259,18 +294,18 @@ body {
   transition: transform 180ms ease, background 180ms ease;
 }
 
-.replay svg {
+.control-button svg {
   width: 21px;
   height: 21px;
   fill: currentColor;
 }
 
-.replay:hover {
+.control-button:hover {
   transform: rotate(-18deg) scale(1.05);
   background: rgba(255, 255, 255, 0.9);
 }
 
-.replay:focus-visible {
+.control-button:focus-visible {
   outline: 3px solid rgba(207, 77, 112, 0.25);
   outline-offset: 4px;
 }
@@ -304,6 +339,39 @@ body {
 .replaying .flower-center,
 .replaying .center-dots {
   animation: none;
+}
+
+.garden.is-closed .bloom {
+  animation: foldBloom 700ms cubic-bezier(.3,0,.7,.25) forwards;
+}
+
+.garden.is-closed .petals .petal {
+  animation: foldPetal 520ms ease-in forwards;
+  animation-delay: var(--fold-delay, 0ms);
+}
+
+.garden.is-closed .petal-ribs path,
+.garden.is-closed .flower-center,
+.garden.is-closed .center-dots {
+  animation: foldDetails 320ms ease-in forwards;
+}
+
+.garden.opening .bloom {
+  animation: bloomFinish 850ms cubic-bezier(.16,.8,.25,1) both;
+}
+
+.garden.opening .petals .petal {
+  animation: openPetal 680ms cubic-bezier(.16,.78,.25,1) both;
+  animation-delay: var(--fold-delay, 0ms);
+}
+
+.garden.opening .petal-ribs path {
+  animation: drawLine 520ms ease-out both;
+}
+
+.garden.opening .flower-center,
+.garden.opening .center-dots {
+  animation: openCenter 520ms cubic-bezier(.16,.78,.25,1) both;
 }
 
 @keyframes drawLine {
@@ -343,6 +411,18 @@ body {
   100% { transform: scale(1.14) rotate(0); }
 }
 
+@keyframes foldBloom {
+  to { transform: scale(0.12) rotate(-8deg); }
+}
+
+@keyframes foldPetal {
+  to { opacity: 0; transform: scale(0.08) rotate(-12deg); }
+}
+
+@keyframes foldDetails {
+  to { opacity: 0; transform: scale(0.1); }
+}
+
 @keyframes gardenBreathe {
   0%, 100% { transform: translateY(0) rotate(-0.35deg); }
   50% { transform: translateY(-5px) rotate(0.35deg); }
@@ -368,9 +448,15 @@ body {
     height: 90svh;
   }
 
-  .replay {
+  .garden-controls {
     right: 14px;
     bottom: 14px;
+    gap: 8px;
+  }
+
+  .control-button {
+    width: 42px;
+    height: 42px;
   }
 }
 
