@@ -40,6 +40,11 @@
             <stop offset="0.6" stop-color="#df5574" />
             <stop offset="1" stop-color="#ba2849" />
           </radialGradient>
+          <radialGradient id="outerPetalGradient" cx="50%" cy="78%" r="80%">
+            <stop offset="0" stop-color="#f8d7dc" />
+            <stop offset="0.62" stop-color="#eaa0ae" />
+            <stop offset="1" stop-color="#cf6c82" />
+          </radialGradient>
           <radialGradient id="centerGradient" cx="35%" cy="25%" r="70%">
             <stop offset="0" stop-color="#ffdca9" />
             <stop offset="0.45" stop-color="#efb95b" />
@@ -53,10 +58,18 @@
         <g class="plant" id="plant">
           <path
             class="stem-line"
-            d="M300 700 C298 594 304 502 300 430 C297 368 300 328 300 286"
+            d="M300 700 C333 605 270 541 300 467 C318 420 288 370 300 325"
             fill="none"
             stroke="url(#stemGradient)"
-            stroke-width="18"
+            stroke-width="16"
+            stroke-linecap="round"
+          />
+          <path
+            class="stem-highlight"
+            d="M299 688 C322 603 278 540 301 469 C314 422 291 374 301 338"
+            fill="none"
+            stroke="rgba(220, 239, 211, .48)"
+            stroke-width="2"
             stroke-linecap="round"
           />
 
@@ -70,6 +83,9 @@
               stroke-linejoin="round"
             />
             <path class="leaf-vein" d="M303 565 C258 533 210 488 158 447" />
+            <path class="leaf-vein side-vein" d="M277 545 C274 526 270 514 262 501" />
+            <path class="leaf-vein side-vein" d="M247 522 C244 506 238 494 230 482" />
+            <path class="leaf-vein side-vein" d="M215 495 C211 482 204 471 195 461" />
           </g>
 
           <g class="leaf leaf-right">
@@ -82,9 +98,30 @@
               stroke-linejoin="round"
             />
             <path class="leaf-vein" d="M301 489 C348 456 397 413 441 371" />
+            <path class="leaf-vein side-vein" d="M337 457 C331 436 324 424 315 413" />
+            <path class="leaf-vein side-vein" d="M373 427 C366 408 358 397 349 388" />
+            <path class="leaf-vein side-vein" d="M405 397 C397 382 389 374 379 369" />
+          </g>
+
+          <g class="calyx">
+            <path d="M300 392 C270 376 251 359 247 337 C273 345 291 362 300 392 Z" />
+            <path d="M300 392 C298 359 305 337 322 322 C331 349 321 374 300 392 Z" />
+            <path d="M300 392 C319 366 341 354 364 358 C348 381 325 393 300 392 Z" />
+            <path d="M300 392 C282 372 273 350 280 330 C298 348 305 371 300 392 Z" />
           </g>
 
           <g class="bloom" id="bloom" filter="url(#softShadow)">
+            <g class="petals petals-back">
+              <path class="petal back-petal" d="M300 300 C236 251 218 185 255 139 C291 158 319 223 300 300 Z" />
+              <path class="petal back-petal" d="M300 300 C236 251 218 185 255 139 C291 158 319 223 300 300 Z" transform="rotate(45 300 300)" />
+              <path class="petal back-petal" d="M300 300 C236 251 218 185 255 139 C291 158 319 223 300 300 Z" transform="rotate(90 300 300)" />
+              <path class="petal back-petal" d="M300 300 C236 251 218 185 255 139 C291 158 319 223 300 300 Z" transform="rotate(135 300 300)" />
+              <path class="petal back-petal" d="M300 300 C236 251 218 185 255 139 C291 158 319 223 300 300 Z" transform="rotate(180 300 300)" />
+              <path class="petal back-petal" d="M300 300 C236 251 218 185 255 139 C291 158 319 223 300 300 Z" transform="rotate(225 300 300)" />
+              <path class="petal back-petal" d="M300 300 C236 251 218 185 255 139 C291 158 319 223 300 300 Z" transform="rotate(270 300 300)" />
+              <path class="petal back-petal" d="M300 300 C236 251 218 185 255 139 C291 158 319 223 300 300 Z" transform="rotate(315 300 300)" />
+            </g>
+
             <g class="petals petals-outer">
               <path class="petal petal-1" d="M300 294 C232 277 197 225 211 176 C246 175 291 205 300 294 Z" />
               <path class="petal petal-2" d="M300 294 C246 234 239 170 278 137 C309 160 324 221 300 294 Z" />
@@ -95,6 +132,17 @@
               <path class="petal petal-7" d="M300 294 C320 370 286 423 239 428 C211 397 238 329 300 294 Z" />
               <path class="petal petal-8" d="M300 294 C258 353 199 370 169 342 C173 301 223 277 300 294 Z" />
               <path class="petal petal-9" d="M300 294 C220 298 171 265 179 220 C213 201 270 234 300 294 Z" />
+            </g>
+
+            <g class="petal-ribs" aria-hidden="true">
+              <path d="M296 286 C280 254 259 224 231 194" />
+              <path d="M299 283 C293 245 290 207 291 164" />
+              <path d="M305 284 C325 248 348 220 379 191" />
+              <path d="M309 294 C351 283 387 275 423 280" />
+              <path d="M307 306 C346 321 375 341 403 363" />
+              <path d="M300 312 C305 349 306 379 297 408" />
+              <path d="M292 309 C273 342 253 369 227 390" />
+              <path d="M289 298 C252 301 222 311 190 331" />
             </g>
 
             <g class="petals petals-inner">
@@ -122,7 +170,7 @@
         </g>
       </svg>
 
-      <button class="replay" id="replay" type="button" aria-label="Replay flower animation">
+      <button class="replay" id="replay" type="button" aria-label="Replay flower drawing">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M20 11a8.1 8.1 0 1 1-2.4-5.8L20 7.7V3h-4.7l2.1 2.1A10 10 0 1 0 22 12h-2z" />
         </svg>

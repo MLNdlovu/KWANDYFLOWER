@@ -32,7 +32,9 @@ body {
   isolation: isolate;
   overflow: hidden;
   background:
-    radial-gradient(circle at 50% 38%, rgba(255, 255, 255, 0.95) 0 12%, transparent 43%),
+    radial-gradient(ellipse at 50% 46%, rgba(255, 255, 255, 0.98) 0 8%, rgba(255,255,255,.55) 23%, transparent 48%),
+    radial-gradient(ellipse at 18% 82%, rgba(226, 160, 174, 0.18), transparent 34%),
+    radial-gradient(ellipse at 88% 18%, rgba(227, 177, 152, 0.15), transparent 30%),
     linear-gradient(145deg, #fffaf8 0%, #fff4f5 48%, #f8dbe2 100%);
 }
 
@@ -56,23 +58,39 @@ body {
   width: min(78vw, 760px);
   aspect-ratio: 1;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.48);
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.72), rgba(247, 196, 207, 0.18) 60%, transparent 72%);
   filter: blur(20px);
   transform: translateY(-2%);
 }
 
 .flower-drawing {
-  width: min(82vw, 600px);
-  height: min(92svh, 760px);
+  width: min(92vw, 680px);
+  height: min(96svh, 800px);
   overflow: visible;
-  filter: saturate(0.96);
+  filter: saturate(1.03) drop-shadow(0 20px 24px rgba(107, 56, 68, 0.06));
   animation: gardenBreathe 6s 5.8s ease-in-out infinite;
 }
 
-.stem-line {
+.plant {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transform:
+    translate(var(--wind-x, 0), var(--wind-y, 0))
+    rotate(var(--wind-angle, 0));
+  transition: transform 650ms cubic-bezier(.2,.7,.25,1);
+}
+
+.stem-line,
+.stem-highlight {
   stroke-dasharray: 620;
   stroke-dashoffset: 620;
   animation: drawLine 2.2s 0.2s ease-out forwards;
+}
+
+.stem-highlight {
+  stroke-dasharray: 560;
+  stroke-dashoffset: 560;
+  animation-delay: 0.38s;
 }
 
 .leaf {
@@ -108,6 +126,22 @@ body {
   stroke-linecap: round;
 }
 
+.side-vein {
+  opacity: 0.65;
+  stroke-width: 1.5;
+}
+
+.calyx {
+  fill: url("#leafGradient");
+  stroke: #35664a;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center top;
+  animation: calyxGrow 0.8s 3.2s cubic-bezier(.2,.75,.25,1) forwards;
+}
+
 .bloom {
   transform-box: fill-box;
   transform-origin: center;
@@ -116,8 +150,8 @@ body {
 
 .petal {
   fill: url("#petalGradient");
-  stroke: rgba(173, 62, 88, 0.24);
-  stroke-width: 2;
+  stroke: rgba(145, 44, 69, 0.42);
+  stroke-width: 1.5;
   stroke-linejoin: round;
   transform-box: fill-box;
   transform-origin: center;
@@ -126,19 +160,44 @@ body {
   animation: openPetal 1s cubic-bezier(.16,.78,.25,1) forwards;
 }
 
+.petals-back .petal {
+  fill: url("#outerPetalGradient");
+  stroke: rgba(172, 69, 91, 0.36);
+  stroke-width: 2;
+}
+
+.petals-back .petal:nth-child(1) { animation-delay: 2.9s; }
+.petals-back .petal:nth-child(2) { animation-delay: 2.98s; }
+.petals-back .petal:nth-child(3) { animation-delay: 3.06s; }
+.petals-back .petal:nth-child(4) { animation-delay: 3.14s; }
+.petals-back .petal:nth-child(5) { animation-delay: 3.22s; }
+.petals-back .petal:nth-child(6) { animation-delay: 3.30s; }
+.petals-back .petal:nth-child(7) { animation-delay: 3.38s; }
+.petals-back .petal:nth-child(8) { animation-delay: 3.46s; }
+
 .petals-outer .petal:nth-child(odd) {
   fill: url("#redPetalGradient");
 }
 
-.petals-outer .petal:nth-child(1) { animation-delay: 3.05s; }
-.petals-outer .petal:nth-child(2) { animation-delay: 3.18s; }
-.petals-outer .petal:nth-child(3) { animation-delay: 3.31s; }
-.petals-outer .petal:nth-child(4) { animation-delay: 3.44s; }
-.petals-outer .petal:nth-child(5) { animation-delay: 3.57s; }
-.petals-outer .petal:nth-child(6) { animation-delay: 3.70s; }
-.petals-outer .petal:nth-child(7) { animation-delay: 3.83s; }
-.petals-outer .petal:nth-child(8) { animation-delay: 3.96s; }
-.petals-outer .petal:nth-child(9) { animation-delay: 4.09s; }
+.petals-outer .petal:nth-child(1) { animation-delay: 3.45s; }
+.petals-outer .petal:nth-child(2) { animation-delay: 3.57s; }
+.petals-outer .petal:nth-child(3) { animation-delay: 3.69s; }
+.petals-outer .petal:nth-child(4) { animation-delay: 3.81s; }
+.petals-outer .petal:nth-child(5) { animation-delay: 3.93s; }
+.petals-outer .petal:nth-child(6) { animation-delay: 4.05s; }
+.petals-outer .petal:nth-child(7) { animation-delay: 4.17s; }
+.petals-outer .petal:nth-child(8) { animation-delay: 4.29s; }
+.petals-outer .petal:nth-child(9) { animation-delay: 4.41s; }
+
+.petal-ribs path {
+  fill: none;
+  stroke: rgba(255, 231, 234, 0.72);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-dasharray: 90;
+  stroke-dashoffset: 90;
+  animation: drawLine 0.75s 4.6s ease-out forwards;
+}
 
 .petals-inner .petal {
   fill: url("#redPetalGradient");
@@ -146,25 +205,25 @@ body {
   transform: scale(0.2);
 }
 
-.petals-inner .petal:nth-child(1) { animation-delay: 4.16s; }
-.petals-inner .petal:nth-child(2) { animation-delay: 4.28s; }
-.petals-inner .petal:nth-child(3) { animation-delay: 4.40s; }
-.petals-inner .petal:nth-child(4) { animation-delay: 4.52s; }
-.petals-inner .petal:nth-child(5) { animation-delay: 4.64s; }
-.petals-inner .petal:nth-child(6) { animation-delay: 4.76s; }
-.petals-inner .petal:nth-child(7) { animation-delay: 4.88s; }
+.petals-inner .petal:nth-child(1) { animation-delay: 4.58s; }
+.petals-inner .petal:nth-child(2) { animation-delay: 4.69s; }
+.petals-inner .petal:nth-child(3) { animation-delay: 4.80s; }
+.petals-inner .petal:nth-child(4) { animation-delay: 4.91s; }
+.petals-inner .petal:nth-child(5) { animation-delay: 5.02s; }
+.petals-inner .petal:nth-child(6) { animation-delay: 5.13s; }
+.petals-inner .petal:nth-child(7) { animation-delay: 5.24s; }
 
 .flower-center {
   opacity: 0;
   transform-box: fill-box;
   transform-origin: center;
-  animation: openCenter 0.8s 5.02s cubic-bezier(.16,.78,.25,1) forwards;
+  animation: openCenter 0.8s 5.38s cubic-bezier(.16,.78,.25,1) forwards;
 }
 
 .center-dots {
   fill: #8f5427;
   opacity: 0;
-  animation: openCenter 0.8s 5.18s cubic-bezier(.16,.78,.25,1) forwards;
+  animation: openCenter 0.8s 5.54s cubic-bezier(.16,.78,.25,1) forwards;
 }
 
 .replay {
@@ -201,13 +260,13 @@ body {
   outline-offset: 4px;
 }
 
-.pollen {
+.floating-pollen {
   position: absolute;
   inset: 0;
   pointer-events: none;
 }
 
-.pollen span {
+.floating-pollen span {
   position: absolute;
   width: 5px;
   height: 5px;
@@ -219,11 +278,14 @@ body {
 }
 
 .replaying .stem-line,
+.replaying .stem-highlight,
 .replaying .leaf-outline,
 .replaying .leaf-vein,
 .replaying .leaf,
+.replaying .calyx,
 .replaying .bloom,
 .replaying .petal,
+.replaying .petal-ribs path,
 .replaying .flower-center,
 .replaying .center-dots {
   animation: none;
@@ -231,6 +293,11 @@ body {
 
 @keyframes drawLine {
   to { stroke-dashoffset: 0; }
+}
+
+@keyframes calyxGrow {
+  0% { opacity: 0; transform: scale(0.15); }
+  100% { opacity: 1; transform: scale(1); }
 }
 
 @keyframes growLeafLeft {
@@ -275,15 +342,15 @@ body {
 
 @media (max-aspect-ratio: 4/5) {
   .flower-drawing {
-    width: min(96vw, 570px);
-    height: min(86svh, 680px);
+    width: min(100vw, 640px);
+    height: min(88svh, 720px);
   }
 }
 
 @media (max-width: 480px) {
   .flower-drawing {
-    width: 104vw;
-    height: 88svh;
+    width: 110vw;
+    height: 86svh;
   }
 
   .replay {
@@ -299,5 +366,9 @@ body {
     animation-duration: 0.01ms !important;
     animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
+  }
+
+  .plant {
+    transition: none;
   }
 }

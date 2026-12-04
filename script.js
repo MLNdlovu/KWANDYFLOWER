@@ -14,17 +14,21 @@ for (let index = 0; index < 18; index += 1) {
 replayButton.addEventListener("click", () => {
   garden.classList.add("replaying");
   void garden.offsetWidth;
-  garden.classList.remove("replaying");
+  requestAnimationFrame(() => garden.classList.remove("replaying"));
+});
 
-  const flower = document.querySelector("#flowerDrawing");
-  flower.animate(
-    [
-      { transform: "scale(0.96) translateY(8px)" },
-      { transform: "scale(1) translateY(0)" },
-    ],
-    {
-      duration: 700,
-      easing: "cubic-bezier(.16,.78,.25,1)",
-    }
-  );
+garden.addEventListener("pointermove", (event) => {
+  if (event.pointerType === "touch") return;
+  const bounds = garden.getBoundingClientRect();
+  const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+  const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+  garden.style.setProperty("--wind-x", `${(x * 8).toFixed(1)}px`);
+  garden.style.setProperty("--wind-y", `${(y * 5).toFixed(1)}px`);
+  garden.style.setProperty("--wind-angle", `${(x * 1.2).toFixed(2)}deg`);
+});
+
+garden.addEventListener("pointerleave", () => {
+  garden.style.removeProperty("--wind-x");
+  garden.style.removeProperty("--wind-y");
+  garden.style.removeProperty("--wind-angle");
 });
