@@ -64,8 +64,8 @@ body {
 }
 
 .flower-drawing {
-  width: min(92vw, 680px);
-  height: min(96svh, 800px);
+  width: min(98vw, 740px);
+  height: min(100svh, 840px);
   overflow: visible;
   filter: saturate(1.03) drop-shadow(0 20px 24px rgba(107, 56, 68, 0.06));
   animation: gardenBreathe 6s 5.8s ease-in-out infinite;
@@ -145,7 +145,7 @@ body {
 .bloom {
   transform-box: fill-box;
   transform-origin: center;
-  animation: bloomFinish 1.1s 4.7s cubic-bezier(.16,.8,.25,1) both;
+  animation: bloomFinish 1.1s 6.5s cubic-bezier(.16,.8,.25,1) both;
 }
 
 .petal {
@@ -189,6 +189,21 @@ body {
 .petals-outer .petal:nth-child(8) { animation-delay: 4.29s; }
 .petals-outer .petal:nth-child(9) { animation-delay: 4.41s; }
 
+.petals-middle .petal:nth-child(3n) {
+  fill: url("#redPetalGradient");
+}
+
+.petals-middle .petal:nth-child(1) { animation-delay: 4.55s; }
+.petals-middle .petal:nth-child(2) { animation-delay: 4.62s; }
+.petals-middle .petal:nth-child(3) { animation-delay: 4.69s; }
+.petals-middle .petal:nth-child(4) { animation-delay: 4.76s; }
+.petals-middle .petal:nth-child(5) { animation-delay: 4.83s; }
+.petals-middle .petal:nth-child(6) { animation-delay: 4.90s; }
+.petals-middle .petal:nth-child(7) { animation-delay: 4.97s; }
+.petals-middle .petal:nth-child(8) { animation-delay: 5.04s; }
+.petals-middle .petal:nth-child(9) { animation-delay: 5.11s; }
+.petals-middle .petal:nth-child(10) { animation-delay: 5.18s; }
+
 .petal-ribs path {
   fill: none;
   stroke: rgba(255, 231, 234, 0.72);
@@ -205,25 +220,25 @@ body {
   transform: scale(0.2);
 }
 
-.petals-inner .petal:nth-child(1) { animation-delay: 4.58s; }
-.petals-inner .petal:nth-child(2) { animation-delay: 4.69s; }
-.petals-inner .petal:nth-child(3) { animation-delay: 4.80s; }
-.petals-inner .petal:nth-child(4) { animation-delay: 4.91s; }
-.petals-inner .petal:nth-child(5) { animation-delay: 5.02s; }
-.petals-inner .petal:nth-child(6) { animation-delay: 5.13s; }
-.petals-inner .petal:nth-child(7) { animation-delay: 5.24s; }
+.petals-inner .petal:nth-child(1) { animation-delay: 5.25s; }
+.petals-inner .petal:nth-child(2) { animation-delay: 5.36s; }
+.petals-inner .petal:nth-child(3) { animation-delay: 5.47s; }
+.petals-inner .petal:nth-child(4) { animation-delay: 5.58s; }
+.petals-inner .petal:nth-child(5) { animation-delay: 5.69s; }
+.petals-inner .petal:nth-child(6) { animation-delay: 5.80s; }
+.petals-inner .petal:nth-child(7) { animation-delay: 5.91s; }
 
 .flower-center {
   opacity: 0;
   transform-box: fill-box;
   transform-origin: center;
-  animation: openCenter 0.8s 5.38s cubic-bezier(.16,.78,.25,1) forwards;
+  animation: openCenter 0.8s 6.12s cubic-bezier(.16,.78,.25,1) forwards;
 }
 
 .center-dots {
   fill: #8f5427;
   opacity: 0;
-  animation: openCenter 0.8s 5.54s cubic-bezier(.16,.78,.25,1) forwards;
+  animation: openCenter 0.8s 6.28s cubic-bezier(.16,.78,.25,1) forwards;
 }
 
 .replay {
@@ -324,8 +339,8 @@ body {
 
 @keyframes bloomFinish {
   0% { transform: scale(0.96) rotate(-1deg); }
-  55% { transform: scale(1.04) rotate(1deg); }
-  100% { transform: scale(1) rotate(0); }
+  55% { transform: scale(1.18) rotate(1deg); }
+  100% { transform: scale(1.14) rotate(0); }
 }
 
 @keyframes gardenBreathe {
@@ -342,15 +357,15 @@ body {
 
 @media (max-aspect-ratio: 4/5) {
   .flower-drawing {
-    width: min(100vw, 640px);
-    height: min(88svh, 720px);
+    width: min(104vw, 680px);
+    height: min(92svh, 760px);
   }
 }
 
 @media (max-width: 480px) {
   .flower-drawing {
-    width: 110vw;
-    height: 86svh;
+    width: 114vw;
+    height: 90svh;
   }
 
   .replay {
