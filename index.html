@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f8b9c8" />
+    <title>A Flower for Kwaddy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;1,600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="garden" id="garden">
+      <div class="glow glow-one"></div>
+      <div class="glow glow-two"></div>
+      <div class="sparkles" id="sparkles" aria-hidden="true"></div>
+
+      <section class="message-card" aria-label="A message for Kwaddy">
+        <p class="eyebrow">A little something for</p>
+        <h1>Kwaddy</h1>
+        <p class="message" id="message">
+          This flower is for you — soft, bright, and full of love.
+        </p>
+        <button class="bloom-button" id="bloomButton" type="button">
+          <span>Make it bloom</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09A6.02 6.02 0 0 1 16.5 3C19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+          </svg>
+        </button>
+      </section>
+
+      <section class="bouquet" aria-label="A blooming pink and red flower">
+        <div class="stem">
+          <div class="leaf leaf-left"></div>
+          <div class="leaf leaf-right"></div>
+          <div class="leaf leaf-low"></div>
+        </div>
+
+        <div class="flower" id="flower">
+          <div class="petal-ring ring-back" id="ringBack" aria-hidden="true"></div>
+          <div class="petal-ring ring-middle" id="ringMiddle" aria-hidden="true"></div>
+          <div class="petal-ring ring-inner" id="ringInner" aria-hidden="true"></div>
+          <div class="flower-heart">
+            <div class="heart-shimmer"></div>
+          </div>
+        </div>
+      </section>
+
+      <p class="signature">Made with love <span>♥</span></p>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
