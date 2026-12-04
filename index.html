@@ -3,56 +3,131 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f8b9c8" />
-    <title>A Flower for Kwaddy</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;1,600&display=swap"
-      rel="stylesheet"
-    />
+    <meta name="theme-color" content="#fff7f8" />
+    <title>Kwaddy's Flower</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
     <main class="garden" id="garden">
-      <div class="glow glow-one"></div>
-      <div class="glow glow-two"></div>
-      <div class="sparkles" id="sparkles" aria-hidden="true"></div>
+      <div class="sunwash" aria-hidden="true"></div>
+      <div class="floating-pollen" id="pollen" aria-hidden="true"></div>
 
-      <section class="message-card" aria-label="A message for Kwaddy">
-        <p class="eyebrow">A little something for</p>
-        <h1>Kwaddy</h1>
-        <p class="message" id="message">
-          This flower is for you — soft, bright, and full of love.
-        </p>
-        <button class="bloom-button" id="bloomButton" type="button">
-          <span>Make it bloom</span>
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09A6.02 6.02 0 0 1 16.5 3C19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
-          </svg>
-        </button>
-      </section>
+      <svg
+        class="flower-drawing"
+        id="flowerDrawing"
+        viewBox="0 0 600 760"
+        role="img"
+        aria-label="A pink flower drawing itself"
+      >
+        <defs>
+          <linearGradient id="stemGradient" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0" stop-color="#315f43" />
+            <stop offset="0.55" stop-color="#669775" />
+            <stop offset="1" stop-color="#8cb38d" />
+          </linearGradient>
+          <linearGradient id="leafGradient" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0" stop-color="#3e7052" />
+            <stop offset="0.55" stop-color="#75a27b" />
+            <stop offset="1" stop-color="#a9c49b" />
+          </linearGradient>
+          <radialGradient id="petalGradient" cx="50%" cy="78%" r="80%">
+            <stop offset="0" stop-color="#f9cad4" />
+            <stop offset="0.55" stop-color="#ef9fb1" />
+            <stop offset="1" stop-color="#df6f89" />
+          </radialGradient>
+          <radialGradient id="redPetalGradient" cx="50%" cy="78%" r="80%">
+            <stop offset="0" stop-color="#ef91a4" />
+            <stop offset="0.6" stop-color="#df5574" />
+            <stop offset="1" stop-color="#ba2849" />
+          </radialGradient>
+          <radialGradient id="centerGradient" cx="35%" cy="25%" r="70%">
+            <stop offset="0" stop-color="#ffdca9" />
+            <stop offset="0.45" stop-color="#efb95b" />
+            <stop offset="1" stop-color="#c97a32" />
+          </radialGradient>
+          <filter id="softShadow" x="-30%" y="-30%" width="160%" height="160%">
+            <feDropShadow dx="0" dy="12" stdDeviation="10" flood-color="#9a4d62" flood-opacity=".16" />
+          </filter>
+        </defs>
 
-      <section class="bouquet" aria-label="A blooming pink and red flower">
-        <div class="stem">
-          <div class="leaf leaf-left"></div>
-          <div class="leaf leaf-right"></div>
-          <div class="leaf leaf-low"></div>
-        </div>
+        <g class="plant" id="plant">
+          <path
+            class="stem-line"
+            d="M300 700 C298 594 304 502 300 430 C297 368 300 328 300 286"
+            fill="none"
+            stroke="url(#stemGradient)"
+            stroke-width="18"
+            stroke-linecap="round"
+          />
 
-        <div class="flower" id="flower">
-          <div class="petal-ring ring-back" id="ringBack" aria-hidden="true"></div>
-          <div class="petal-ring ring-middle" id="ringMiddle" aria-hidden="true"></div>
-          <div class="petal-ring ring-inner" id="ringInner" aria-hidden="true"></div>
-          <div class="flower-heart">
-            <div class="heart-shimmer"></div>
-          </div>
-        </div>
-      </section>
+          <g class="leaf leaf-left">
+            <path
+              class="leaf-outline"
+              d="M303 565 C245 551 179 505 155 446 C229 439 296 489 303 565 Z"
+              fill="url(#leafGradient)"
+              stroke="#35664a"
+              stroke-width="3"
+              stroke-linejoin="round"
+            />
+            <path class="leaf-vein" d="M303 565 C258 533 210 488 158 447" />
+          </g>
 
-      <p class="signature">Made with love <span>♥</span></p>
+          <g class="leaf leaf-right">
+            <path
+              class="leaf-outline"
+              d="M301 489 C355 473 419 430 444 369 C373 366 309 413 301 489 Z"
+              fill="url(#leafGradient)"
+              stroke="#35664a"
+              stroke-width="3"
+              stroke-linejoin="round"
+            />
+            <path class="leaf-vein" d="M301 489 C348 456 397 413 441 371" />
+          </g>
+
+          <g class="bloom" id="bloom" filter="url(#softShadow)">
+            <g class="petals petals-outer">
+              <path class="petal petal-1" d="M300 294 C232 277 197 225 211 176 C246 175 291 205 300 294 Z" />
+              <path class="petal petal-2" d="M300 294 C246 234 239 170 278 137 C309 160 324 221 300 294 Z" />
+              <path class="petal petal-3" d="M300 294 C308 221 349 179 393 173 C406 210 376 267 300 294 Z" />
+              <path class="petal petal-4" d="M300 294 C358 240 419 231 447 261 C427 294 371 317 300 294 Z" />
+              <path class="petal petal-5" d="M300 294 C386 282 440 314 438 361 C402 378 335 356 300 294 Z" />
+              <path class="petal petal-6" d="M300 294 C373 329 397 382 373 418 C332 413 296 368 300 294 Z" />
+              <path class="petal petal-7" d="M300 294 C320 370 286 423 239 428 C211 397 238 329 300 294 Z" />
+              <path class="petal petal-8" d="M300 294 C258 353 199 370 169 342 C173 301 223 277 300 294 Z" />
+              <path class="petal petal-9" d="M300 294 C220 298 171 265 179 220 C213 201 270 234 300 294 Z" />
+            </g>
+
+            <g class="petals petals-inner">
+              <path class="petal petal-10" d="M300 298 C262 270 250 229 269 203 C297 209 315 251 300 298 Z" />
+              <path class="petal petal-11" d="M300 298 C300 249 326 214 356 215 C368 242 345 282 300 298 Z" />
+              <path class="petal petal-12" d="M300 298 C343 260 388 265 399 293 C383 319 335 320 300 298 Z" />
+              <path class="petal petal-13" d="M300 298 C350 301 377 331 364 357 C332 361 306 330 300 298 Z" />
+              <path class="petal petal-14" d="M300 298 C324 336 301 369 273 369 C255 344 274 309 300 298 Z" />
+              <path class="petal petal-15" d="M300 298 C268 331 227 329 216 303 C230 278 271 275 300 298 Z" />
+              <path class="petal petal-16" d="M300 298 C257 297 233 275 233 250 C259 244 286 263 300 298 Z" />
+            </g>
+
+            <circle class="flower-center" cx="300" cy="298" r="48" fill="url(#centerGradient)" />
+            <g class="center-dots">
+              <circle cx="282" cy="280" r="4" />
+              <circle cx="302" cy="276" r="4" />
+              <circle cx="320" cy="288" r="4" />
+              <circle cx="287" cy="300" r="4" />
+              <circle cx="307" cy="305" r="4" />
+              <circle cx="322" cy="316" r="4" />
+              <circle cx="298" cy="322" r="4" />
+              <circle cx="276" cy="316" r="4" />
+            </g>
+          </g>
+        </g>
+      </svg>
+
+      <button class="replay" id="replay" type="button" aria-label="Replay flower animation">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20 11a8.1 8.1 0 1 1-2.4-5.8L20 7.7V3h-4.7l2.1 2.1A10 10 0 1 0 22 12h-2z" />
+        </svg>
+      </button>
     </main>
-
     <script src="script.js"></script>
   </body>
 </html>
